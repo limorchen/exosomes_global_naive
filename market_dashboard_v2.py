@@ -25,8 +25,8 @@ st.set_page_config(
 # ══════════════════════════════════════════════════════════════
 # CONFIG
 # ══════════════════════════════════════════════════════════════
-REPORT_DATE  = "March 2026"
-DATA_VERSION = "v2.4-strategic"
+REPORT_DATE  = "December 2026"
+DATA_VERSION = "v2.5-strategic"
 
 # ── Change these to match your GitHub repo ───────────────────
 GITHUB_USER = "limorchen"
@@ -193,7 +193,7 @@ st.markdown("---")
 # ── Critical finding banner ──────────────────────────────────────
 st.markdown(
     '<div class="critical-card">⚠️ <strong>CRITICAL FINDING:</strong> No exosome-based therapeutic has received '
-    "regulatory approval anywhere in the world as of March 2026. The addressable market today is overwhelmingly the "
+    "regulatory approval anywhere in the world as of December 2026. The addressable market today is overwhelmingly the "
     "<strong>wellness, aesthetics &amp; cosmeceutical channel — triangulated at ~$150M (2024)</strong> "
     "from 5 independent sources ($81M–$218M range), growing at 17–36% CAGR depending on scope. "
     "Secondary opportunity in soft indications via physician-dispensed channels in permissive jurisdictions "
@@ -220,7 +220,7 @@ tabs = st.tabs([
 # ════════════════════════════════════════════════════════════════
 with tabs[0]:
     # ── KPI row ─────────────────────────────────────────────────
-    st.markdown('<div class="section-header">Global Market KPIs — Triangulated from 8 Independent Sources</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">Global Market KPIs — Benchmarked Against 13 Published Estimates</div>', unsafe_allow_html=True)
 
     kpis = [
         ("$81M–$218M", "2024 Addressable Market",    "Professional/clinical channel — 5-source range"),
@@ -247,7 +247,7 @@ with tabs[0]:
     col_a, col_b = st.columns([1, 1])
 
     with col_a:
-        st.markdown('<div class="section-header">Market Size Synthesis — 8 Independent Sources</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header">Market Size Synthesis — 13 Published Estimates</div>', unsafe_allow_html=True)
         st.markdown(
             '<div class="signal-card">📊 <strong>Why sources disagree:</strong> Each measures a different slice of the market. '
             "A BM-MSC exosome vial manufacturer competes in the <strong>professional/clinical channel</strong> — "
@@ -270,7 +270,21 @@ with tabs[0]:
             {"Research Firm":"Grand View Research",     "Segment":"Total Exosomes (all B2B)",               "2024/25 Value":"$177.4M (2024)", "2031/35 Forecast":"$794.2M (2030)", "CAGR":"28.7%","Scope":"All B2B: kits, reagents, isolation services — includes research/diagnostic", "Relevant?":"⚠️ PARTIAL — includes non-aesthetic"},
             {"Research Firm":"Grand View Research",     "Segment":"Aesthetic Exosomes (new, Mar 2026)",     "2024/25 Value":"$39.7M (2025)",  "2031/35 Forecast":"$139.8M (2033)", "CAGR":"18.0%", "Scope":"Aesthetic-specific: topical 74.9% share, injectable fastest-growing (25.5% CAGR); hair restoration leading application; APAC largest region (46.2%, not NA)", "Relevant?":"✅ HIGH — narrowly scoped, newest report"},
             {"Research Firm":"Precedence Research",     "Segment":"Exosome Therapy (full sector)",          "2024/25 Value":"$58,120M (2025)","2031/35 Forecast":"$307,040M (2035)","CAGR":"18.11%","Scope":"Hospital labor + procedure fees + capital equipment — NOT product B2B", "Relevant?":"❌ NOT product market"},
+            {"Research Firm":"Polaris Market Research", "Segment":"🆕 Aesthetic Exosomes (2026)",            "2024/25 Value":"$44.7M (2026)",  "2031/35 Forecast":"$165.8M (2034)", "CAGR":"~17.8%","Scope":"Aesthetic-specific; corroborates Grand View's ~$40–45M sizing", "Relevant?":"✅ HIGH — narrowly scoped"},
+            {"Research Firm":"Towards Healthcare",      "Segment":"🆕 Aesthetic Exosomes (2026)",            "2024/25 Value":"$218.6M (2026)", "2031/35 Forecast":"—",              "CAGR":"—",    "Scope":"Aesthetic-specific; aligns with Insight Partners' ~$218M sizing", "Relevant?":"✅ HIGH — narrowly scoped"},
+            {"Research Firm":"Research and Markets",    "Segment":"🆕 Exosomes Skincare (2026)",             "2024/25 Value":"$798.3M (2026)", "2031/35 Forecast":"$1.97B (2032)",  "CAGR":"16.26%","Scope":"Skincare incl. retail", "Relevant?":"⚠️ PARTIAL — includes retail"},
+            {"Research Firm":"Persistence Market Research","Segment":"🆕 Exosome-Based Skincare (2026)",     "2024/25 Value":"$653.2M (2026)", "2031/35 Forecast":"$1,555.9M (2033)","CAGR":"~13.2%","Scope":"Skincare incl. retail", "Relevant?":"⚠️ PARTIAL — includes retail"},
+            {"Research Firm":"Value Market Research",   "Segment":"🆕 Exosomes Skincare (2025–26)",          "2024/25 Value":"$437.2M (2025)", "2031/35 Forecast":"—",              "CAGR":"—",    "Scope":"Skincare incl. retail; North America 40.35% share (2025)", "Relevant?":"⚠️ PARTIAL — includes retail"},
         ])
+        st.markdown(
+            '<div class="warning-card">🆕 <strong>Dec 2026 update — narrow-scope estimates split into two camps:</strong> '
+            "Grand View ($43.9M, 2026) and Polaris ($44.7M, 2026) size aesthetic exosomes at ~$40–45M, while "
+            "Towards Healthcare ($218.6M, 2026) and The Insight Partners ($218.3M, 2024) put it near ~$218M. "
+            "The ~$150M midpoint used here sits between the camps — treat it as ±$100M uncertain until a primary "
+            "bottom-up estimate (e.g. distributor sell-through) is available. Broader skincare estimates for 2026 "
+            "now span $337M–$798M.</div>",
+            unsafe_allow_html=True,
+        )
         st.dataframe(recon_df, hide_index=True, use_container_width=True)
         st.markdown("")
 
@@ -353,11 +367,11 @@ with tabs[0]:
                 "45% of $150M triangulated midpoint; Credence, InsightAce, CMI confirm NA leading region",
                 "20% of $150M; Credence 20% share; Dataintelo 25% share; market.us data",
                 "Part of APAC 25% share; FMI: China 23.1% CAGR, Korea ExoCoBio 9.6% share",
-                "ASEAN subset of APAC; PH FDA Jan 2026 gateway",
+                "ASEAN subset of APAC; PH ACD enforced May 2026",
                 "Romania $300.9M cosmetic surgery; Poland $4.8M est.; CEE CAGR 10.1%",
-                "Credence: LATAM = 4.5% of $418M broader total; ANVISA-COFEPRIS MoU Aug 2025",
+                "Credence: LATAM = 4.5% of $418M broader total; COFEPRIS–ANVISA reliance pathway Sep 2026",
                 "MEA subset; GloGrowthInsights MEA ~12% of broader market; UAE premium sub-segment",
-                "Medical tourism hub; Thai FDA modernising; author estimate within APAC",
+                "Medical tourism hub; 2026 ATMP decree; author estimate within APAC",
                 "TGA-restricted; regenerative protocols only; author estimate within APAC",
                 "Residual emerging markets",
             ],
@@ -457,6 +471,11 @@ with tabs[0]:
         ("Transparency Market Research", "Exosome Market for Cosmetic Applications, 2024", "$1.8B cosmetic applications (2024); $26.6B (2035); includes retail cosmeceuticals"),
         ("Statifacts / Precedence Research", "U.S. Exosome-Based Therapy Market, 2025", "$15.61M U.S.-specific therapeutic service revenues (2024); $79.67M (2034)"),
         ("Credence Research", "Exosomes Skincare Market Size, Share and Growth Report 2032", "Regional shares: NA 45%, APAC 25%, Europe 20%, LATAM $18.67M of $418M total"),
+        ("🆕 Polaris Market Research", "Aesthetic Exosomes Market Growth & Industry Trend 2034", "$44.69M (2026) → $165.79M (2034); aesthetic-specific — corroborates Grand View's ~$40–45M sizing"),
+        ("🆕 Towards Healthcare", "Aesthetic Exosomes Market Trends and Companies 2027", "$218.64M (2026); aesthetic-specific — aligns with Insight Partners' ~$218M sizing"),
+        ("🆕 Research and Markets", "Exosomes Skincare Market — Global Forecast 2026–2032", "$798.33M (2026) → $1.97B (2032); CAGR 16.26%; includes retail"),
+        ("🆕 Persistence Market Research", "Exosome-Based Skincare Market Size, 2033", "$653.2M (2026) → $1,555.9M (2033); includes retail"),
+        ("🆕 Value Market Research / Market Growth Reports", "Exosomes Skincare Market, 2034 / 2035", "VMR: $437.2M (2025), $481.2M (2026), North America 40.35% share; MGR: $337.05M (2026) → $1,066.22M (2035)"),
         ("Silva et al. 2025 / RoosterBio 2022+2025 / Ng et al. 2019", "COGS benchmarks — open-access peer-reviewed sources (PMC11913891, PMC6322973, PMC7552727)", "Research scale $6,800–12,100/10B (S3/S5); BM-MSC commercial mid $155–315/10B (S1+G2); Industrial $58–125/10B (extrapolated S2). Component splits: EV harvest >50% of COG (S2)."),
     ]
     col_s1, col_s2 = st.columns(2)
@@ -483,7 +502,7 @@ with tabs[1]:
         # USA: FDA 12+ warning letters target IV/injectable/drug-claim products ONLY.
         # Topical B2B cosmetic (no drug claims) operates legally — AnteAGE, BENEV, Stem Nova all active.
         # Risk for B2B cosmetic channel: MEDIUM (claims compliance required; IV = 🔴).
-        {"Country":"United States",    "ISO":"USA","Risk":"Medium",  "Risk_Num":3,"2030_M":206,"Channel":"Cosmetic/topical B2B active; IV = 🔴 enforcement; no drug claims","Flag":"🇺🇸"},
+        {"Country":"United States",    "ISO":"USA","Risk":"Medium",  "Risk_Num":3,"2030_M":206,"Channel":"Cosmetic/topical B2B active; IV = 🔴 enforcement (now inspection-based, Aug–Oct 2026 letters); no drug claims","Flag":"🇺🇸"},
         # Australia: TGA applies only when therapeutic claims are made.
         # Topical cosmetics regulated by ACCC (consumer law), not TGA.
         # Practitioner aesthetic channel active. Risk for B2B cosmetic: MEDIUM.
@@ -496,8 +515,8 @@ with tabs[1]:
         # South Korea: 'exosome' term banned in cosmetic ads Jan 2025 — terminology compliance required.
         {"Country":"South Korea",      "ISO":"KOR","Risk":"Medium",  "Risk_Num":3,"2030_M":35, "Channel":"K-beauty cosmetic active; 'exosome' ad term banned Jan 2025 — rebranding needed","Flag":"🇰🇷"},
         {"Country":"United Arab Emirates","ISO":"ARE","Risk":"Low-Med","Risk_Num":2,"2030_M":30,"Channel":"Active IV longevity + cosmetic clinics; CE/FDA-cert devices accepted","Flag":"🇦🇪"},
-        {"Country":"Mexico",           "ISO":"MEX","Risk":"Low",     "Risk_Num":1,"2030_M":13, "Channel":"Physician dispensing — active; COFEPRIS cosmetic compliant","Flag":"🇲🇽"},
-        {"Country":"Thailand",         "ISO":"THA","Risk":"Low-Med", "Risk_Num":2,"2030_M":21, "Channel":"Cosmetic notification + physician grey area; no exosome-specific enforcement","Flag":"🇹🇭"},
+        {"Country":"Mexico",           "ISO":"MEX","Risk":"Low",     "Risk_Num":1,"2030_M":13, "Channel":"Physician dispensing — active; COFEPRIS cosmetic compliant; ANVISA reliance pathway in force Sep 2026","Flag":"🇲🇽"},
+        {"Country":"Thailand",         "ISO":"THA","Risk":"Low-Med", "Risk_Num":2,"2030_M":21, "Channel":"Cosmetic notification + physician grey area; no exosome-specific enforcement; 2026 ATMP decree = IV needs drug registration","Flag":"🇹🇭"},
         {"Country":"Philippines",      "ISO":"PHL","Risk":"Low",     "Risk_Num":1,"2030_M":8,  "Channel":"✅ ACD compliant; May 2026 enforcement deadline passed — clean channel","Flag":"🇵🇭"},
         {"Country":"Malaysia",         "ISO":"MYS","Risk":"Low",     "Risk_Num":1,"2030_M":5,  "Channel":"ASEAN cosmetic directive — compliant pathway","Flag":"🇲🇾"},
         {"Country":"Indonesia",        "ISO":"IDN","Risk":"Low",     "Risk_Num":1,"2030_M":5,  "Channel":"ASEAN cosmetic directive + BPOM pathway","Flag":"🇮🇩"},
@@ -593,14 +612,14 @@ with tabs[1]:
     st.markdown("")
 
     geo_df = pd.DataFrame([
-        {"Region":"North America", "Stage":"Active",        "Segment":"Cosmetic / Aesthetic",  "Reg Risk":"Medium", "CAGR":23,"OOP":False,"2024 ($M)":58,  "2030 ($M)":206, "Note":"Largest market — topical B2B active (AnteAGE, BENEV, Stem Nova); IV = 🔴; FL medspa $1.2B; Nevada SB128/AB148"},
+        {"Region":"North America", "Stage":"Active",        "Segment":"Cosmetic / Aesthetic",  "Reg Risk":"Medium", "CAGR":23,"OOP":False,"2024 ($M)":58,  "2030 ($M)":206, "Note":"Largest market — topical B2B active (AnteAGE, BENEV, Stem Nova); IV = 🔴; 355 exosome businesses / 587 clinics (UCI, Dec 2026); FL medspa $1.2B; Nevada SB128/AB148"},
         {"Region":"Europe (W)",    "Stage":"Established",   "Segment":"Aesthetic/Wellness",   "Reg Risk":"Medium", "CAGR":19,"OOP":True, "2024 ($M)":25,  "2030 ($M)":72,  "Note":"20% regional share (Credence); Germany, France, Italy lead"},
         {"Region":"CEE",           "Stage":"Emerging",      "Segment":"Medical Tourism Hub",  "Reg Risk":"Low",    "CAGR":22,"OOP":True, "2024 ($M)":5,   "2030 ($M)":16,  "Note":"Romania $300.9M cosmetic surgery; Poland $4.8M; Prague sessions ~$320"},
         {"Region":"Rest of APAC",  "Stage":"Emerging",      "Segment":"K-Beauty/Hospital",    "Reg Risk":"Medium", "CAGR":27,"OOP":True, "2024 ($M)":22,  "2030 ($M)":93,  "Note":"Korea ExoCoBio 9.6% share; China 23.1% CAGR (FMI)"},
-        {"Region":"Southeast Asia","Stage":"Emerging",      "Segment":"K-Beauty/Aesthetic",   "Reg Risk":"Low",    "CAGR":27,"OOP":True, "2024 ($M)":12,  "2030 ($M)":50,  "Note":"ASEAN gateway; PH FDA Jan 2026 approved"},
-        {"Region":"Latin America", "Stage":"Growing",       "Segment":"Medical Tourism",      "Reg Risk":"Medium", "CAGR":21,"OOP":True, "2024 ($M)":8,   "2030 ($M)":25,  "Note":"4.5% of broader market (Credence); ANVISA-COFEPRIS MoU Aug 2025"},
+        {"Region":"Southeast Asia","Stage":"Emerging",      "Segment":"K-Beauty/Aesthetic",   "Reg Risk":"Low",    "CAGR":27,"OOP":True, "2024 ($M)":12,  "2030 ($M)":50,  "Note":"ASEAN gateway; PH ACD fully enforced May 2026 — clean channel"},
+        {"Region":"Latin America", "Stage":"Growing",       "Segment":"Medical Tourism",      "Reg Risk":"Medium", "CAGR":21,"OOP":True, "2024 ($M)":8,   "2030 ($M)":25,  "Note":"4.5% of broader market (Credence); COFEPRIS–ANVISA reliance pathway in force Sep 2026"},
         {"Region":"UAE/GCC",       "Stage":"Niche/Premium", "Segment":"Longevity/Luxury",     "Reg Risk":"Low-Med","CAGR":24,"OOP":True, "2024 ($M)":8,   "2030 ($M)":30,  "Note":"Premium MEA subset; luxury longevity channel"},
-        {"Region":"Thailand",      "Stage":"Emerging",      "Segment":"Medical Tourism",      "Reg Risk":"Low-Med","CAGR":27,"OOP":True, "2024 ($M)":5,   "2030 ($M)":21,  "Note":"Medical tourism hub; Thai FDA modernising 2025"},
+        {"Region":"Thailand",      "Stage":"Emerging",      "Segment":"Medical Tourism",      "Reg Risk":"Low-Med","CAGR":27,"OOP":True, "2024 ($M)":5,   "2030 ($M)":21,  "Note":"Medical tourism hub; 2026 ATMP decree; first Thai ATMP registered Nov 2026 — pathway operational"},
         {"Region":"Australia",     "Stage":"Established",   "Segment":"Cosmetic / Aesthetic",  "Reg Risk":"Medium", "CAGR":20,"OOP":False,"2024 ($M)":3,   "2030 ($M)":9,   "Note":"Cosmetic = ACCC not TGA; practitioner aesthetic channel active; IV/therapeutic = TGA-restricted"},
     ])
 
@@ -686,16 +705,25 @@ with tabs[1]:
             unsafe_allow_html=True,
         )
 
+        st.markdown(
+            '<div class="signal-card">🆕 <strong>Dec 2026 — US clinic footprint (UC Irvine, <em>Cell Stem Cell</em>):</strong> '
+            "355 US businesses marketed exosome treatments at 587 clinics as of Mar 2026 — more than triple the 99 counted in 2021. "
+            "Top states by clinic count: <strong>California 123, Florida 96, Texas 75</strong>, New York 35, Georgia 26. "
+            "Leading advertised uses: cosmetic (183 businesses), hair restoration (150), pain (147); listed prices $300–$15,000/session. "
+            "Confirms Florida as the densest permissive-state target — and that FDA scrutiny of the clinic channel will keep rising.</div>",
+            unsafe_allow_html=True,
+        )
+
     with col2:
         st.markdown('<div class="section-header">Asia-Pacific, LATAM & ME Detail</div>', unsafe_allow_html=True)
         apac_df = pd.DataFrame([
-            {"Territory":"Philippines", "Region":"SEA",   "Maturity":"Emerging", "Note":"ASEAN gateway — PH FDA notif. Jan 2026"},
+            {"Territory":"Philippines", "Region":"SEA",   "Maturity":"Emerging", "Note":"ASEAN gateway — ACD fully enforced May 2026"},
             {"Territory":"Malaysia",    "Region":"SEA",   "Maturity":"Medium",   "Note":"16.2% research CAGR; cGMP active"},
-            {"Territory":"Thailand",    "Region":"SEA",   "Maturity":"Emerging", "Note":"Medical tourism hub; Thai FDA modernising 2025"},
+            {"Territory":"Thailand",    "Region":"SEA",   "Maturity":"Emerging", "Note":"Medical tourism hub; 2026 ATMP decree — IV = drug registration; first Thai ATMP registered Nov 2026"},
             {"Territory":"Indonesia",   "Region":"SEA",   "Maturity":"Early",    "Note":"Clinic training pathway; BPOM engaged"},
             {"Territory":"Singapore",   "Region":"SEA",   "Maturity":"Medium",   "Note":"HSA approval = ASEAN reliance gateway"},
             {"Territory":"Brazil",      "Region":"LATAM", "Maturity":"High",     "Note":"2nd-largest aesthetic market globally"},
-            {"Territory":"Mexico",      "Region":"LATAM", "Maturity":"High",     "Note":"Medical tourism; COFEPRIS-ANVISA MoU"},
+            {"Territory":"Mexico",      "Region":"LATAM", "Maturity":"High",     "Note":"Medical tourism; 🆕 COFEPRIS reliance on ANVISA evaluations (DOF 2 Sep 2026)"},
             {"Territory":"Dominican Republic", "Region":"LATAM", "Maturity":"Emerging", "Note":"🆕 RMTG/Cellgenic mfg hub + distribution deal (Oct 2025); full-scale mfg live Mar 2026"},
             {"Territory":"UAE/GCC",     "Region":"ME",    "Maturity":"Premium",  "Note":"Luxury longevity; DUBIMED 40yr network + 🆕 HealthNet MEA (Botanical EX, May 2026)"},
             {"Territory":"India",       "Region":"Asia",  "Maturity":"Emerging", "Note":"🆕 Leader Medical Systems = ExoCoBio exclusive national distributor (2025); Privé Luxe Delhi clinics"},
@@ -703,7 +731,7 @@ with tabs[1]:
         st.dataframe(apac_df, hide_index=True, use_container_width=True)
 
         st.markdown('<div class="section-header">Australia Detail</div>', unsafe_allow_html=True)
-        st.markdown('<div class="warning-card">🇦🇺 <strong>Australia (TGA):</strong> High regulatory barrier — TGA-registered clinics only; PBAC risk-sharing model for ATMPs. Entry via Biogenix-style TGA-compliant partnership. Market ~$2M (2024), restricted channel.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="warning-card">🇦🇺 <strong>Australia (TGA / ACCC):</strong> Rated Medium for the cosmetic channel (ACCC consumer law), but <strong>unresolved</strong>: the TGA regulates human cell and tissue products as biologicals requiring ARTG inclusion, and some sources say human-derived ingredients cannot be sold as cosmetics. Confirm exosome classification with TGA (bloodandtissues@tga.gov.au) before entry. IV/therapeutic = TGA-restricted; PBAC risk-sharing for ATMPs. Market ~$3M (2024).</div>', unsafe_allow_html=True)
         st.markdown(
             '<div class="success-card">🆕 <strong>ANZ distributor field is widening (2025–26):</strong> '
             "InMode Australia now bundles ExoCoBio ASCE+ exosomes with its Morpheus8 device install base (NZ launch Jun 2025); "
@@ -760,6 +788,9 @@ with tabs[1]:
         ("Florida Medical Spa Market Data", "Industry analysis 2024", "Statewide $1.2B (2024) → $2.5B (2034) at 7.8% CAGR; South FL $199.5M → $1.09B (2033) at 20.69% CAGR"),
         ("NutraIngredients / ClinRegs", "Jan 2025; Aug 2025", "Thai FDA modernisation; new health product import/export policies"),
         ("HSA Singapore", "ASEAN Cosmetic Directive guidance", "Thai FDA HSA Reliance Route (2021); ASEAN harmonization framework"),
+        ("🆕 Turner & Robeniol, Cell Stem Cell (UC Irvine)", "Dec 3 2026 — via STAT News / EurekAlert", "355 US businesses / 587 clinics marketing exosome treatments (Mar 2026); CA 123, FL 96, TX 75, NY 35, GA 26 clinics; $300–$15,000 per session"),
+        ("🆕 COFEPRIS (gob.mx)", "Comunicado 26/2026, 24 Sep 2026", "Abbreviated registration pathway recognising ANVISA evaluations published in DOF 2 Sep 2026"),
+        ("🆕 HFocus / Thai MoPH", "Thailand ATMP Regulatory Connect 2026, 26 Nov 2026", "First Thai-developed ATMP (CAR-T) registered — ATMP drug-registration route now operational"),
     ]
     col_g1, col_g2 = st.columns(2)
     for i, (firm, title, detail) in enumerate(sources_tab2):
@@ -1048,17 +1079,24 @@ with tabs[3]:
     with col_r2:
         st.markdown('<div class="section-header">Key Regulatory Milestones</div>', unsafe_allow_html=True)
         milestones = [
-            ("🆕 Jul 2026",  "success-card", "Thai FDA + Japan PMDA ATMP harmonization talks — signals Asia-wide convergence on ATMP oversight; watch for Thai reliance route on JP approvals"),
-            ("🆕 May 2026",  "warning-card", "Thailand new decree: MSC/advanced cell therapies classified as medicines — IV exosome therapy now requires full drug registration; cosmetic channel unaffected"),
-            ("🆕 May 2026",  "success-card", "Philippines ACD compliance fully enforced (FDA Circular 2026-0001) — non-compliant exosome cosmetics must be withdrawn; clean, predictable channel now"),
-            ("🆕 Mar 2026",  "signal-card",  "South Korea MFDS 3-pillar cosmetics strategy: mandatory safety assessments (→2028), e-labeling, inter-ministerial council; SME consulting programme launched Apr 2026"),
-            ("🆕 Q1 2026",   "warning-card", "FDA new enforcement wave — warning letters to FL/CA/TX clinics; named: Evolutionary Biologics, Chara Biologics, Supreme Rejuvenation, New Life Medical, Innate Healthcare, Dynamic Stem Cell Therapy"),
-            ("🆕 Dec 2025",  "warning-card", "DOJ establishes Health & Safety Unit (Criminal Division / Fraud Section) — centralized criminal enforcement of FD&C Act; exosome IV players now face debarment, injunctions, prosecution"),
-            ("✅ Jul 2025",  "signal-card",  "EMA ATMP Guideline on investigational ATMPs comes into effect — GMP, batch variability, immunogenicity now formally codified for EU clinical trial applications"),
+            ("🆕 Nov 2026",  "signal-card",  "EU Pharmaceutical Package adopted (EP 2nd reading, 25 Nov) — amends ATMP Regulation 1394/2007; EMA now advises on hospital-exemption ATMPs; most rules apply from ~2028"),
+            ("🆕 Nov 2026",  "success-card", "Thailand registers first Thai-developed ATMP (CAR-T, 26 Nov) — the 2026 ATMP drug-registration route is now operational, not just on paper"),
+            ("🆕 Nov 2026",  "signal-card",  "FDA finalises Potency Assurance guidance for cell & gene therapies (2 Nov; replaces 2011) — risk-based potency strategy expected from IND onward"),
+            ("🆕 Oct 2026",  "warning-card", "FDA warning letter to Calibrate IV Hydration (dated 25 Sep, posted 27 Oct) — exosome + UC infusions = unapproved biologics; enforcement reaching wellness/IV-drip businesses"),
+            ("🆕 Sep 2026",  "success-card", "Mexico: abbreviated registration pathway recognising ANVISA evaluations in force (DOF 2 Sep) — ANVISA approval now a faster route into Mexico"),
+            ("🆕 Aug 2026",  "warning-card", "Permanent injunction vs Cell Surgical Network (C.D. Cal., 28 Aug) — closes the 'same surgical procedure' exemption point-of-care clinics relied on"),
+            ("🆕 Aug 2026",  "warning-card", "FDA warning letter to R3 Medical (14 Aug) — 'exosome' products found not to isolate exosomes; 6 CGMP charges; private-label distributor also charged; inspection-based enforcement"),
+            ("✅ Jul 2026",  "signal-card",  "Thai FDA + Japan PMDA ATMP harmonization talks — signals Asia-wide convergence on ATMP oversight"),
+            ("✅ May 2026",  "warning-card", "Thailand decree: MSC/advanced cell therapies classified as medicines — IV exosome therapy requires full drug registration; cosmetic channel unaffected"),
+            ("✅ May 2026",  "success-card", "Philippines ACD compliance fully enforced (FDA Circular 2026-0001) — non-compliant exosome cosmetics withdrawn; clean, predictable channel"),
+            ("✅ Mar 2026",  "signal-card",  "South Korea MFDS 3-pillar cosmetics strategy: mandatory safety assessments (from 2028), e-labeling, inter-ministerial council; SME programme Apr 2026"),
+            ("✅ Q1 2026",   "warning-card", "FDA enforcement wave — FL/CA/TX clinics warned; named: Evolutionary Biologics, Chara Biologics, Supreme Rejuvenation, New Life Medical, Innate Healthcare, Dynamic Stem Cell Therapy"),
             ("✅ Jan 2026",  "signal-card",  "Philippines FDA cosmetic notification (UnicoCell) — ASEAN entry blueprint validated"),
-            ("✅ Late 2025", "signal-card",  "ANVISA-COFEPRIS MoU operational — Brazil↔Mexico mutual recognition active"),
-            ("⚠️ Ongoing",  "warning-card", "FDA 12+ warning letters + DOJ active — US market = cosmetic/topical channel only; IV channel carries criminal risk 2026+"),
-            ("⚠️ Ongoing",  "warning-card", "EU/EMA: zero exosome ATMPs approved globally — ATMP route requires IND-equivalent trial submission"),
+            ("✅ Dec 2025",  "warning-card", "DOJ establishes Health & Safety Unit (Criminal Division / Fraud Section) — criminal enforcement of FD&C Act; exosome IV players face debarment, injunctions, prosecution"),
+            ("✅ Late 2025", "signal-card",  "ANVISA-COFEPRIS MoU operational — Brazil↔Mexico mutual recognition"),
+            ("✅ Jul 2025",  "signal-card",  "EMA Guideline on investigational ATMPs in effect — GMP, batch variability, immunogenicity codified for EU clinical trial applications"),
+            ("⚠️ Ongoing",  "warning-card", "FDA ~dozen exosome warning letters + DOJ active — US market = cosmetic/topical channel only; IV channel carries criminal risk"),
+            ("⚠️ Ongoing",  "warning-card", "Zero exosome therapeutics approved anywhere (as of Dec 2026) — EU ATMP route requires IND-equivalent trial submission"),
         ]
         for date_str, cls, text in milestones:
             st.markdown(f'<div class="{cls}"><strong>{date_str}</strong> — {text}</div>', unsafe_allow_html=True)
@@ -1067,7 +1105,9 @@ with tabs[3]:
     st.info(
         "🤝 Brazil and Mexico signed an MoU establishing mutual recognition for medicines, medical devices, and GMP. "
         "Mexico has designated ANVISA as a 'Reference Regulatory Authority'; Brazil recognizes COFEPRIS as an 'Equivalent "
-        "Foreign Regulatory Authority'. Securing approval in one territory **cuts LATAM regulatory timeline by 40–60%**."
+        "Foreign Regulatory Authority'. Securing approval in one territory **cuts LATAM regulatory timeline by 40–60%**.\n\n"
+        "🆕 **Sep 2026:** Mexico's abbreviated pathway recognising ANVISA's requirements and evaluations as equivalent was "
+        "published in the DOF on 2 Sep 2026 (medicines, biologics, biocomparables) — reliance is case-by-case, not automatic."
     )
 
     # ── Tab 4 Sources ────────────────────────────────────────────
@@ -1087,6 +1127,13 @@ with tabs[3]:
         ("Philippines FDA", "Circular No. 2026-0001 — ACD Amendments (40th–42nd ACC)", "Full ACD compliance enforced from May 14 2026; non-compliant exosome cosmetics must be withdrawn"),
         ("Nation Thailand / Thai FDA", "Landmark Stem Cell Decree 2026", "New Thai decree classifies MSC/advanced cell therapies as medicines under Drug Act; ATMP = full drug registration required; May 2026 MoPH coordination; Jul 2026 Thai FDA–PMDA harmonization talks"),
         ("HSA Singapore", "ASEAN Cosmetic Directive", "Harmonized cosmetics laws across ASEAN; Thai FDA HSA reliance route since 2021"),
+        ("🆕 FDA.gov", "Warning letter: R3 Medical Companies (CBER 26-726330), 14 Aug 2026", "'Exosome' products found not to isolate exosomes; 6 CGMP charges; private-label distributor charged"),
+        ("🆕 VitalLaw / PET BioNews", "US v. California Stem Cell Treatment Center — permanent injunction, Aug 2026", "Cell Surgical Network permanently enjoined (C.D. Cal.); closes 'same surgical procedure' exemption"),
+        ("🆕 Medical Daily", "FDA warns IV clinic over unapproved stem cell / exosome infusions, Oct 2026", "Calibrate IV Hydration — letter dated 25 Sep, posted 27 Oct 2026"),
+        ("🆕 AABB / FDA", "FDA Finalizes Potency Assurance Guidance for CGT Products, Nov 2026", "Final guidance (2 Nov 2026) replaces 2011 potency guidance; risk-based potency assurance strategy"),
+        ("🆕 COFEPRIS (gob.mx)", "Comunicado 26/2026 — abbreviated pathway recognising ANVISA", "DOF 2 Sep 2026; medicines, biologics, biocomparables; case-by-case reliance"),
+        ("🆕 CMS / Euronews", "EU Pharmaceutical Package adopted, 25 Nov 2026", "Amends ATMP Regulation 1394/2007; EMA advisory role for hospital-exemption ATMPs; application ~2028"),
+        ("🆕 HFocus / Thai MoPH", "Thailand ATMP Regulatory Connect 2026, 26 Nov 2026", "First Thai-developed ATMP (CAR-T) registered under the ATMP framework"),
         ("PMC12371722", "Exploring Regulatory Frameworks for Exosome Therapy, 2025", "Global regulatory comparison; biomarker standards"),
         ("PMC12389065", "Navigating the Global Regulatory Landscape for Exosome Therapy, 2025", "Cross-jurisdictional analysis; classification challenges across FDA/EMA/ASEAN"),
     ]
