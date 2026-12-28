@@ -507,10 +507,11 @@ with tabs[1]:
         # Topical cosmetics regulated by ACCC (consumer law), not TGA.
         # Practitioner aesthetic channel active. Risk for B2B cosmetic: MEDIUM.
         {"Country":"Australia",        "ISO":"AUS","Risk":"Medium",  "Risk_Num":3,"2030_M":9,  "Channel":"Cosmetic = ACCC (not TGA); aesthetic practitioner channel active; IV = TGA-restricted","Flag":"🇦🇺"},
-        # EU: Cosmetics Regulation EC 1223/2009 — clear pathway: notification + safety assessment + responsible person.
-        {"Country":"Germany",          "ISO":"DEU","Risk":"Low-Med", "Risk_Num":2,"2030_M":18, "Channel":"EU Cosmetics Reg 1223/2009 — notification pathway; medical spa channel active","Flag":"🇩🇪"},
-        {"Country":"France",           "ISO":"FRA","Risk":"Low-Med", "Risk_Num":2,"2030_M":14, "Channel":"EU Cosmetics Reg — notification pathway; dermatology / aesthetics active","Flag":"🇫🇷"},
-        {"Country":"Switzerland",      "ISO":"CHE","Risk":"Medium",  "Risk_Num":3,"2030_M":5,  "Channel":"Cosmetic compliant; longevity clinics (private); Swissmedic for therapeutic","Flag":"🇨🇭"},
+        # EU: Cosmetics Regulation EC 1223/2009 Annex II entry 416 prohibits "cells, tissues or products of human origin"
+        # — no cosmetic route for BM-MSC (human-derived) exosomes in any EU member state.
+        {"Country":"Germany",          "ISO":"DEU","Risk":"High",    "Risk_Num":4,"2030_M":18, "Channel":"🔴 EU Annex II/416 — human-derived exosomes prohibited in cosmetics; medical spa demand exists","Flag":"🇩🇪"},
+        {"Country":"France",           "ISO":"FRA","Risk":"High",    "Risk_Num":4,"2030_M":14, "Channel":"🔴 EU Annex II/416 — human-derived exosomes prohibited in cosmetics; dermatology demand exists","Flag":"🇫🇷"},
+        {"Country":"Switzerland",      "ISO":"CHE","Risk":"Medium",  "Risk_Num":3,"2030_M":5,  "Channel":"Longevity clinics (private); Swissmedic for therapeutic; ⚠️ check whether Swiss cosmetics law mirrors EU Annex II/416","Flag":"🇨🇭"},
         {"Country":"Brazil",           "ISO":"BRA","Risk":"Medium",  "Risk_Num":3,"2030_M":12, "Channel":"ANVISA RDC 949/2024 notification pathway; IOR required for import","Flag":"🇧🇷"},
         # South Korea: 'exosome' term banned in cosmetic ads Jan 2025 — terminology compliance required.
         {"Country":"South Korea",      "ISO":"KOR","Risk":"Medium",  "Risk_Num":3,"2030_M":35, "Channel":"K-beauty cosmetic active; 'exosome' ad term banned Jan 2025 — rebranding needed","Flag":"🇰🇷"},
@@ -523,9 +524,9 @@ with tabs[1]:
         {"Country":"Singapore",        "ISO":"SGP","Risk":"Low-Med", "Risk_Num":2,"2030_M":8,  "Channel":"HSA: exosomes = therapeutic products; early engagement recommended","Flag":"🇸🇬"},
         {"Country":"Colombia",         "ISO":"COL","Risk":"Low",     "Risk_Num":1,"2030_M":4,  "Channel":"2025 LATAM reform — streamlined pathway","Flag":"🇨🇴"},
         {"Country":"Argentina",        "ISO":"ARG","Risk":"Low",     "Risk_Num":1,"2030_M":4,  "Channel":"2025 deregulation — fast-track entry","Flag":"🇦🇷"},
-        {"Country":"Poland",           "ISO":"POL","Risk":"Low",     "Risk_Num":1,"2030_M":8,  "Channel":"CEE hub — LaserMe / Teoxane Polska; EU cosmetics framework","Flag":"🇵🇱"},
-        {"Country":"Romania",          "ISO":"ROU","Risk":"Low",     "Risk_Num":1,"2030_M":5,  "Channel":"Medical tourism hub; $300M cos. surg.","Flag":"🇷🇴"},
-        {"Country":"Czechia",          "ISO":"CZE","Risk":"Low",     "Risk_Num":1,"2030_M":4,  "Channel":"Clinical expansion in Prague",         "Flag":"🇨🇿"},
+        {"Country":"Poland",           "ISO":"POL","Risk":"High",    "Risk_Num":4,"2030_M":8,  "Channel":"🔴 EU Annex II/416 applies; CEE hub (LaserMe / Teoxane Polska) — non-human-derived products only","Flag":"🇵🇱"},
+        {"Country":"Romania",          "ISO":"ROU","Risk":"High",    "Risk_Num":4,"2030_M":5,  "Channel":"🔴 EU Annex II/416 applies; medical tourism hub; $300M cos. surg.","Flag":"🇷🇴"},
+        {"Country":"Czechia",          "ISO":"CZE","Risk":"High",    "Risk_Num":4,"2030_M":4,  "Channel":"🔴 EU Annex II/416 applies; clinical expansion in Prague",         "Flag":"🇨🇿"},
     ])
     choropleth_df["Risk_Label"] = choropleth_df["Risk"].map({
         "High":"🔴 High","Medium":"🟡 Medium","Low-Med":"🟡 Low-Med","Low":"🟢 Low",
@@ -613,8 +614,8 @@ with tabs[1]:
 
     geo_df = pd.DataFrame([
         {"Region":"North America", "Stage":"Active",        "Segment":"Cosmetic / Aesthetic",  "Reg Risk":"Medium", "CAGR":23,"OOP":False,"2024 ($M)":58,  "2030 ($M)":206, "Note":"Largest market — topical B2B active (AnteAGE, BENEV, Stem Nova); IV = 🔴; 355 exosome businesses / 587 clinics (UCI, Dec 2026); FL medspa $1.2B; Nevada SB128/AB148"},
-        {"Region":"Europe (W)",    "Stage":"Established",   "Segment":"Aesthetic/Wellness",   "Reg Risk":"Medium", "CAGR":19,"OOP":True, "2024 ($M)":25,  "2030 ($M)":72,  "Note":"20% regional share (Credence); Germany, France, Italy lead"},
-        {"Region":"CEE",           "Stage":"Emerging",      "Segment":"Medical Tourism Hub",  "Reg Risk":"Low",    "CAGR":22,"OOP":True, "2024 ($M)":5,   "2030 ($M)":16,  "Note":"Romania $300.9M cosmetic surgery; Poland $4.8M; Prague sessions ~$320"},
+        {"Region":"Europe (W)",    "Stage":"Established",   "Segment":"Aesthetic/Wellness",   "Reg Risk":"High",   "CAGR":19,"OOP":True, "2024 ($M)":25,  "2030 ($M)":72,  "Note":"20% regional share (Credence); Germany, France, Italy lead; 🔴 EU Annex II/416 bars human-derived cosmetic exosomes"},
+        {"Region":"CEE",           "Stage":"Emerging",      "Segment":"Medical Tourism Hub",  "Reg Risk":"High",   "CAGR":22,"OOP":True, "2024 ($M)":5,   "2030 ($M)":16,  "Note":"Romania $300.9M cosmetic surgery; Poland $4.8M; Prague sessions ~$320; 🔴 EU Annex II/416 applies"},
         {"Region":"Rest of APAC",  "Stage":"Emerging",      "Segment":"K-Beauty/Hospital",    "Reg Risk":"Medium", "CAGR":27,"OOP":True, "2024 ($M)":22,  "2030 ($M)":93,  "Note":"Korea ExoCoBio 9.6% share; China 23.1% CAGR (FMI)"},
         {"Region":"Southeast Asia","Stage":"Emerging",      "Segment":"K-Beauty/Aesthetic",   "Reg Risk":"Low",    "CAGR":27,"OOP":True, "2024 ($M)":12,  "2030 ($M)":50,  "Note":"ASEAN gateway; PH ACD fully enforced May 2026 — clean channel"},
         {"Region":"Latin America", "Stage":"Growing",       "Segment":"Medical Tourism",      "Reg Risk":"Medium", "CAGR":21,"OOP":True, "2024 ($M)":8,   "2030 ($M)":25,  "Note":"4.5% of broader market (Credence); COFEPRIS–ANVISA reliance pathway in force Sep 2026"},
@@ -651,15 +652,25 @@ with tabs[1]:
     with col1:
         st.markdown('<div class="section-header">Europe — Country Detail</div>', unsafe_allow_html=True)
         eur_df = pd.DataFrame([
-            {"Country":"Germany",    "Maturity":"High",   "Key Segment":"Clinical Aesthetic",  "Barrier":"Medium", "Distributor":"Jolifill / Croma-Pharma"},
-            {"Country":"France",     "Maturity":"High",   "Key Segment":"Medical Spa",         "Barrier":"Medium", "Distributor":"Teoxane France"},
+            {"Country":"Germany",    "Maturity":"High",   "Key Segment":"Clinical Aesthetic",  "Barrier":"High", "Distributor":"Jolifill / Croma-Pharma"},
+            {"Country":"France",     "Maturity":"High",   "Key Segment":"Medical Spa",         "Barrier":"High", "Distributor":"Teoxane France"},
             {"Country":"Switzerland","Maturity":"Medium", "Key Segment":"Longevity Clinics",   "Barrier":"High",   "Distributor":"Swissmedic partners"},
-            {"Country":"Austria",    "Maturity":"Medium", "Key Segment":"Aesthetic Devices",   "Barrier":"Medium", "Distributor":"Croma-Pharma DACH"},
-            {"Country":"Italy",      "Maturity":"Medium", "Key Segment":"Specialist Networks", "Barrier":"Medium", "Distributor":"Taumedika S.r.l."},
-            {"Country":"Poland/CEE", "Maturity":"Low",    "Key Segment":"Emerging Aesthetics", "Barrier":"Low",    "Distributor":"Teoxane Polska"},
+            {"Country":"Austria",    "Maturity":"Medium", "Key Segment":"Aesthetic Devices",   "Barrier":"High", "Distributor":"Croma-Pharma DACH"},
+            {"Country":"Italy",      "Maturity":"Medium", "Key Segment":"Specialist Networks", "Barrier":"High", "Distributor":"Taumedika S.r.l."},
+            {"Country":"Poland/CEE", "Maturity":"Low",    "Key Segment":"Emerging Aesthetics", "Barrier":"High",    "Distributor":"Teoxane Polska"},
             {"Country":"South Korea","Maturity":"High",   "Key Segment":"K-beauty / Hospital", "Barrier":"Medium", "Distributor":"ExoCoBio, ASCE+"},
         ])
         st.dataframe(eur_df, hide_index=True, use_container_width=True)
+        st.markdown(
+            '<div class="critical-card">🔴 <strong>EU cosmetic route closed for BM-MSC exosomes (Dec 2026 review):</strong> '
+            "Cosmetics Regulation 1223/2009 Annex II entry 416 prohibits \"cells, tissues or products of human origin\" in cosmetic "
+            "products in every EU member state (incl. Poland, Romania, Czechia). Human-derived exosomes therefore cannot be "
+            "notified as cosmetics; the industry has shifted to plant- and microbial-derived vesicles for the EU. "
+            "Competitor products seen in EU clinics may rely on non-human sources or other classifications — confirm the "
+            "available route (e.g. medicinal/ATMP, medical device) with EU regulatory counsel before any EU/CEE commitment. "
+            "Market sizes are unchanged; only the accessible channel is affected.</div>",
+            unsafe_allow_html=True,
+        )
 
         st.markdown('<div class="section-header">🇺🇸 US State-Permissive Markets — Florida, Nevada & Utah</div>', unsafe_allow_html=True)
         us_state_df = pd.DataFrame([
@@ -749,7 +760,7 @@ with tabs[1]:
         ])
         st.dataframe(cee_df, hide_index=True, use_container_width=True)
         st.markdown(
-            '<div class="signal-card">🌍 <strong>CEE Strategic Value:</strong> Exosome injectables are the fastest-growing '
+            '<div class="signal-card">🌍 <strong>CEE Strategic Value</strong> (⚠️ subject to EU Annex II/416 — see Europe card; applies only to a non-cosmetic or non-human-derived route): Exosome injectables are the fastest-growing '
             "segment in the European bioregenerative aesthetic market through 2033 (CAGR 10.1%). "
             "CEE session prices ($320–800) vs US ($4,900 average in Miami/Las Vegas) make CEE a high-volume, "
             "lower-margin channel — ideal for driving distributor stocking and brand establishment before entering W. Europe at premium pricing. "
@@ -1007,10 +1018,10 @@ with tabs[3]:
 
     reg_df_static = pd.DataFrame([
         {"Territory":"USA",         "Body":"FDA",          "Topical/Cosmetic":"✅ Active B2B market — no drug claims; AnteAGE/BENEV/Stem Nova operate legally","Soft Indications":"Physician discretion (grey); no IV drug claims","IV/Therapeutic":"🔴 IND required; Q1 2026 new wave of letters (FL/CA/TX); DOJ Health & Safety Unit active since Dec 2025 — criminal prosecutions, FTC deceptive ad actions, debarment orders","Risk":"🟡 MEDIUM",  "Conf.":"🟢 90","Source URL":"https://www.armstrongbradylyons.com/library/fda-warning-letters-exosome-product"},
-        {"Territory":"EU",          "Body":"EMA",          "Topical/Cosmetic":"✅ EU Cosmetics Reg 1223/2009 — notification + safety assessment + responsible person","Soft Indications":"Cosmetic grade — dermatology, aesthetics active","IV/Therapeutic":"🔴 ATMP required — 0 exosome-based approved globally; EMA Jul 2025 guideline","Risk":"🟡 LOW-MED","Conf.":"🟢 85","Source URL":"https://www.regulatoryrapporteur.org/industry-news/ema-accepts-new-guidelines-on-investigational-atmps/843.article"},
+        {"Territory":"EU",          "Body":"EMA",          "Topical/Cosmetic":"🔴 Human-derived ingredients prohibited — Cosmetics Reg 1223/2009 Annex II entry 416 ('cells, tissues or products of human origin'); BM-MSC exosomes cannot be sold as cosmetics. Plant/microbial EVs not restricted","Soft Indications":"No cosmetic route for human-derived EVs; medicinal/ATMP or other classification needed — confirm with counsel","IV/Therapeutic":"🔴 ATMP required — 0 exosome-based approved globally; EMA Jul 2025 guideline; EU Pharma Package adopted Nov 2026","Risk":"🔴 HIGH","Conf.":"🟢 75","Source URL":"https://en.reach24h.com/news/industry-news/cosmetic/inci-registration-for-exosome-ingredients-global-compliance-guide"},
         {"Territory":"Australia",   "Body":"TGA/ACCC",     "Topical/Cosmetic":"✅ Cosmetics = ACCC (consumer law), not TGA — no registration required","Soft Indications":"Practitioner aesthetic channel active — cosmetic claims only","IV/Therapeutic":"🔴 TGA-restricted; ATMP / PBAC risk-sharing model","Risk":"🟡 MEDIUM",  "Conf.":"🟢 80","Source URL":"https://www.atlantisbioscience.com/blog/commercialising-exosome-therapeutics-key-regulatory-pathways/"},
-        {"Territory":"Germany",     "Body":"BfArM",        "Topical/Cosmetic":"✅ EU cosmetics notification — active medical spa market","Soft Indications":"Medical spa / aesthetic clinic channel active","IV/Therapeutic":"ATMP pathway; EMA Jul 2025 guideline applies","Risk":"🟡 LOW-MED","Conf.":"🟢 80","Source URL":"https://www.regulatoryrapporteur.org/industry-news/ema-accepts-new-guidelines-on-investigational-atmps/843.article"},
-        {"Territory":"France",      "Body":"ANSM",         "Topical/Cosmetic":"✅ EU cosmetics notification — dermatology & aesthetics active","Soft Indications":"Dermatology protocols active","IV/Therapeutic":"ATMP pathway; EMA Jul 2025 guideline applies","Risk":"🟡 LOW-MED","Conf.":"🟢 80","Source URL":"https://www.regulatoryrapporteur.org/industry-news/ema-accepts-new-guidelines-on-investigational-atmps/843.article"},
+        {"Territory":"Germany",     "Body":"BfArM",        "Topical/Cosmetic":"🔴 EU Annex II/416 applies — human-derived exosomes prohibited in cosmetics","Soft Indications":"Medical spa channel active, but not for human-derived cosmetic EVs","IV/Therapeutic":"ATMP pathway; EMA Jul 2025 guideline applies","Risk":"🔴 HIGH","Conf.":"🟢 75","Source URL":"https://en.reach24h.com/news/industry-news/cosmetic/inci-registration-for-exosome-ingredients-global-compliance-guide"},
+        {"Territory":"France",      "Body":"ANSM",         "Topical/Cosmetic":"🔴 EU Annex II/416 applies — human-derived exosomes prohibited in cosmetics","Soft Indications":"Dermatology protocols active, but not for human-derived cosmetic EVs","IV/Therapeutic":"ATMP pathway; EMA Jul 2025 guideline applies","Risk":"🔴 HIGH","Conf.":"🟢 75","Source URL":"https://en.reach24h.com/news/industry-news/cosmetic/inci-registration-for-exosome-ingredients-global-compliance-guide"},
         {"Territory":"Switzerland", "Body":"Swissmedic",   "Topical/Cosmetic":"High-value cosmetic",         "Soft Indications":"Longevity clinics (private)",     "IV/Therapeutic":"Clinical registration",            "Risk":"🟡 MEDIUM",  "Conf.":"🟢 70","Source URL":"https://www.atlantisbioscience.com/blog/commercialising-exosome-therapeutics-key-regulatory-pathways/"},
         {"Territory":"Brazil",      "Body":"ANVISA",       "Topical/Cosmetic":"RDC 949/2024 notification",  "Soft Indications":"IOR required",                    "IV/Therapeutic":"AFE license required",             "Risk":"🟡 MEDIUM",  "Conf.":"🟢 70","Source URL":"https://www.emergobyul.com/news/brazil-anvisa-announces-priorities-2026-2027-year"},
         {"Territory":"South Korea", "Body":"MFDS",         "Topical/Cosmetic":"K-beauty framework active; 'exosome' ad term banned Jan 2025; MFDS Mar 2026: mandatory safety assessments + e-labeling rollout (phased 2028–2031); SME support programme launched Apr 2026","Soft Indications":"Hospital partnerships","IV/Therapeutic":"Clinical approval route","Risk":"🟡 MEDIUM",  "Conf.":"🟢 75","Source URL":"https://globalcosing.chemradar.com/news/detail/fgyo3b2uzsao"},
@@ -2308,8 +2319,8 @@ with tabs[6]:
         ("MEDIUM",   "signal-card",   "US strategy: Florida + Nevada state-permissive model",
          "Florida §456.47 provides structured informed-consent pathway for elective physician use — explicitly covers exosome products. Nevada SB128/AB148 similarly permits licensed physician use. Direct-to-clinic in FL/NV medspas captures the $1.2B Florida medspa market while remaining federally compliant — no therapeutic claims. "
          "Utah SB 199 (eff. May 2024) also permits non-FDA-approved cell therapies but specifically covers placental/perinatal sources — BM-MSC exosomes are NOT explicitly covered. Utah's active wellness clinic ecosystem (SLC, Sandy, Park City) is accessible via the cosmetic topical channel only for BM-MSC."),
-        ("MEDIUM",   "signal-card",   "CEE (Poland, Romania, Czech Republic) as high-volume entry channel",
-         "Target Teoxane Polska (already EPICEXOSOME distributor) and Romanian aesthetic distributors. CEE session prices ($320–800) vs US ($4,900) drive volume. Romania's $300.9M cosmetic surgery market attracts W. European medical tourists. LaserMe+ASCE+ Poland protocol active at ~$500/session."),
+        ("MEDIUM",   "signal-card",   "CEE (Poland, Romania, Czech Republic) as high-volume entry channel — ⚠️ on hold pending EU route",
+         "⚠️ EU Annex II/416 prohibits human-derived ingredients in cosmetics, so BM-MSC exosomes cannot enter CEE via the cosmetic route — confirm an alternative classification with EU counsel first. Target Teoxane Polska (already EPICEXOSOME distributor) and Romanian aesthetic distributors. CEE session prices ($320–800) vs US ($4,900) drive volume. Romania's $300.9M cosmetic surgery market attracts W. European medical tourists. LaserMe+ASCE+ Poland protocol active at ~$500/session."),
         ("MEDIUM",   "signal-card",   "Thailand: appoint local licensed importer",
          "All imports require locally registered Thai entity holding import license. Foreign manufacturers must appoint local representative."),
         ("MEDIUM",   "signal-card",   "🆕 Evaluate India entry via ExoCoBio/Leader Medical Systems precedent",
